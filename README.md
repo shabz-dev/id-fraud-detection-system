@@ -3,11 +3,23 @@
 This project implements a prototype system to analyze ID document images and estimate fraud risk.
 
 Steps:
-1. Image quality check using Laplacian variance.
-2. Edge anomaly detection using Canny edge detection.
-3. Metadata inspection to detect editing software.
-4. OCR text extraction using Tesseract.
-5. Risk scoring based on detected signals.
+1. Image Validation
+The system validates uploaded files and accepts only supported image formats (PNG, JPG, JPEG).
+
+2. Image Quality Check
+Blur detection is performed using Laplacian variance to ensure the image contains sufficient edge detail.
+
+3. Edge Anomaly Detection
+OpenCV edge detection is used to identify irregular edge patterns that may indicate tampering.
+
+4. Metadata Inspection
+EXIF metadata is analyzed to check whether the image was edited using external software.
+
+5. OCR Text Detection
+Text is extracted using Tesseract OCR to verify that readable ID information exists.
+
+6. Fraud Risk Scoring
+The system combines these signals to produce a structured fraud risk report indicating whether the document appears genuine or suspicious.
 
 The system uses a Flask API and a simple web interface for uploading documents.
 
