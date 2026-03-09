@@ -7,14 +7,51 @@
 
 <h2>ID Fraud Detection System</h2>
 
-<form action="/analyze" method="post" enctype="multipart/form-data">
-    
-    <input type="file" name="file" required>
+<form id="uploadForm">
+    <input type="file" name="file" id="fileInput" required>
     <br><br>
-
     <button type="submit">Analyze Document</button>
-
 </form>
+
+<div id="result"></div>
+    <script>
+
+document.getElementById("uploadForm").addEventListener("submit", function(e){
+
+    e.preventDefault()
+
+    let formData = new FormData()
+    let fileInput = document.getElementById("fileInput")
+
+    formData.append("file", fileInput.files[0])
+
+    fetch("/analyze",{
+        method:"POST",
+        body:formData
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        let resultDiv = document.getElementById("result")
+
+        resultDiv.innerHTML = `
+        <h3>Fraud Detection Report</h3>
+
+        <p><b>Image Quality:</b> ${data.image_quality}</p>
+        <p><b>Blur Score:</b> ${data.blur_score}</p>
+        <p><b>Edge Analysis:</b> ${data.edge_analysis}</p>
+        <p><b>Metadata Status:</b> ${data.metadata_status}</p>
+        <p><b>OCR Result:</b> ${data.ocr_result}</p>
+        <p><b>Fraud Risk Score:</b> ${data.fraud_risk_score}</p>
+        <p><b>Risk Level:</b> ${data.risk_level}</p>
+        `
+    })
+
+})
+
+</script>
 
 </body>
 </html>
